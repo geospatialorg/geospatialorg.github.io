@@ -104,6 +104,8 @@ const config = {
     ],
     // Plugin custom pentru caruselul de noutăți
     require.resolve('./plugins/recent-posts-plugin.js'),
+    // Plugin custom pentru exportul și copierea paginilor ca Markdown pentru LLM-uri
+    require.resolve('./plugins/llm-markdown-plugin.js'),
   ],
 
   themeConfig: {

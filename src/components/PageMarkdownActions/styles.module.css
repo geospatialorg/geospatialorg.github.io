@@ -1,0 +1,302 @@
+.wrapper {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.splitGroup {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: 8px;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  background: var(--ifm-background-surface-color);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.copyContext {
+  position: relative;
+  display: inline-flex;
+}
+
+.copyMainBtn,
+.chevronBtn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ifm-color-emphasis-800);
+  font-family: var(--ifm-font-family-base);
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-inline-size: 24px;
+  min-block-size: 32px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.copyMainBtn {
+  padding: 0.35rem 0.65rem;
+  border-start-start-radius: 7px;
+  border-end-start-radius: 7px;
+}
+
+.chevronBtn {
+  padding: 0.35rem 0.48rem;
+  border-inline-start: 1px solid var(--ifm-color-emphasis-300);
+  border-start-end-radius: 7px;
+  border-end-end-radius: 7px;
+}
+
+.copyMainBtn:hover,
+.chevronBtn:hover,
+.chevronBtn[aria-expanded='true'] {
+  background: var(--ifm-color-emphasis-100);
+  color: var(--ifm-font-color-base);
+}
+
+.copyMainBtn:focus-visible,
+.chevronBtn:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 1px;
+}
+
+.chevronIcon {
+  transition: transform 0.15s ease;
+}
+
+.chevronBtn[aria-expanded='true'] .chevronIcon {
+  transform: rotate(180deg);
+}
+
+.iconSlot {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 15px;
+  block-size: 15px;
+}
+
+.iconCopy,
+.iconCheck {
+  grid-area: 1 / 1;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.iconCheck {
+  opacity: 0;
+  transform: scale(0.8);
+  color: var(--ifm-color-success-dark, #1a7f37);
+}
+
+[data-copied] .iconCopy {
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+[data-copied] .iconCheck {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Confirmation bubble is also the role="status" live region.
+   Show/hide with opacity (never display:none or visibility:hidden) so screen readers announce it. */
+.tip {
+  position: absolute;
+  inset-block-end: calc(100% + 6px);
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  padding: 0.22rem 0.5rem;
+  border-radius: 6px;
+  background: var(--ifm-color-emphasis-900);
+  color: var(--ifm-color-emphasis-0);
+  font-size: 0.74rem;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  z-index: 30;
+}
+
+.copyMainBtn[data-copied] + .tip,
+.copyMainBtn[data-failed] + .tip,
+.sectionCopyBtn[data-copied] + .tip,
+.sectionCopyBtn[data-failed] + .tip {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iconCopy,
+  .iconCheck,
+  .chevronIcon,
+  .tip {
+    transition: opacity 0.1s linear;
+    transform: none;
+  }
+  .tip {
+    transform: translateX(-50%);
+  }
+}
+
+/* Popover panel */
+.panel {
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 12px;
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-base);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
+  padding: 0.4rem;
+  min-inline-size: 255px;
+  max-inline-size: min(300px, calc(100vw - 16px));
+  z-index: 200;
+}
+
+.panel:is(:popover-open, .\:popover-open) {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+@supports (position-area: block-end) {
+  .anchoredOverlay {
+    inset: auto;
+    margin: 0;
+    margin-block-start: 6px;
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+}
+
+@supports not (position-area: block-end) {
+  .anchoredOverlay {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+  }
+}
+
+.actionItem {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  width: 100%;
+  text-align: start;
+  text-decoration: none !important;
+  color: var(--ifm-font-color-base) !important;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  cursor: pointer;
+  min-inline-size: 24px;
+  min-block-size: 24px;
+  transition: background-color 0.12s ease;
+}
+
+.actionItem:hover,
+.actionItem:focus-visible {
+  background: var(--ifm-color-emphasis-100);
+  color: var(--ifm-font-color-base) !important;
+  outline: none;
+}
+
+.actionItem:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: -2px;
+}
+
+.itemIcon {
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+  margin-block-start: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.itemBody {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-inline-size: 0;
+}
+
+.itemTitle {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--ifm-font-color-base);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.extArrow {
+  font-size: 0.78rem;
+  color: var(--ifm-color-emphasis-600);
+}
+
+.itemDesc {
+  font-size: 0.76rem;
+  line-height: 1.3;
+  color: var(--ifm-color-emphasis-600);
+}
+
+.separator {
+  border: 0;
+  border-block-start: 1px solid var(--ifm-color-emphasis-200);
+  margin: 0.3rem 0.25rem;
+}
+
+/* Section-level copy button inside h2/h3 headings */
+.sectionCopyWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin-inline-start: 0.35rem;
+}
+
+.sectionCopyBtn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ifm-color-emphasis-500);
+  border-radius: 6px;
+  padding: 2px;
+  min-inline-size: 24px;
+  min-block-size: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.sectionCopyBtn:hover,
+.sectionCopyBtn:focus-visible {
+  color: var(--ifm-color-primary);
+  background: var(--ifm-color-emphasis-100);
+  border-color: var(--ifm-color-emphasis-300);
+}
+
+@media (hover: hover) {
+  .sectionCopyBtn {
+    opacity: 0;
+  }
+
+  :global(.anchor):hover .sectionCopyBtn,
+  :global(.anchor):focus-within .sectionCopyBtn,
+  .sectionCopyBtn:focus-visible,
+  .sectionCopyBtn[data-copied],
+  .sectionCopyBtn[data-failed] {
+    opacity: 1;
+  }
+}
